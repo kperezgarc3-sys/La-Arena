@@ -89,10 +89,11 @@ public class Inventario implements Imprimible
     {
         // TODO Ejercicio 2.2 (sustituye el return null)
         if (armaEnUso == arma1){
-            return arma2;
+            armaEnUso = arma2;
         } else {
-            return arma1;
+            armaEnUso = arma1;
         }
+        return armaEnUso;
     }
 
     /**
@@ -106,9 +107,10 @@ public class Inventario implements Imprimible
     public int usarPocion()
     {
         // TODO Ejercicio 2.3 (sustituye el return 0)
-        if (tienePocionVida){
+        if (tienePocionVida) {
+            int vida = Dado.tirarDado(MIN_CURACION, MAX_CURACION);
             tienePocionVida = false;
-            return Dado.tirarDado(MIN_CURACION, MAX_CURACION);
+            return vida;
         }
         return 0;
     }
